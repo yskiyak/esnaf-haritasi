@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Esnaf İşi Bilir İşi — Mekan Haritası</title>
+  <title>Esnaf İşi Bilir İşi Haritası</title>
+  <meta name="description" content="Esnaf İşi Bilir İşi YouTube kanalının Türkiye'de ziyaret ettiği esnaf, lokanta ve mekanların interaktif haritası." />
+  <meta property="og:title" content="Esnaf İşi Bilir İşi Haritası" />
+  <meta property="og:description" content="Esnaf İşi Bilir İşi YouTube kanalının Türkiye'de ziyaret ettiği esnaf, lokanta ve mekanların interaktif haritası." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yskiyak.github.io/esnaf-haritasi/" />
 
   <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -143,8 +148,9 @@
   <header class="h-[52px] shrink-0 bg-white border-b border-line px-3 sm:px-4 flex items-center justify-between gap-2 z-30">
     <div class="flex items-center gap-2.5 min-w-0">
       <h1 class="text-sm sm:text-[15px] font-semibold tracking-tight text-ink truncate">
-        Esnaf İşi Bilir İşi
+        Esnaf İşi Bilir İşi Haritası
       </h1>
+      <a href="https://www.youtube.com/@Esnaf%C4%B0siBilir%C4%B0si" target="_blank" rel="noopener" class="hidden md:inline-flex items-center px-2 py-0.5 rounded border border-line text-[11px] font-medium text-secondary hover:text-ink hover:bg-surface shrink-0">YouTube kanalı ↗</a>
       <span id="top-counter" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded bg-surface border border-line text-[11px] font-mono text-secondary shrink-0">
         86 mekan · 35 video
       </span>
@@ -679,20 +685,18 @@
       const TILE_CONFIGS = {
         voyager: {
           label: 'Harita',
-          url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+          url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
           options: {
-            subdomains: 'abcd',
-            maxZoom: 20,
-            attribution: '&copy; OpenStreetMap katkıcıları &copy; CARTO'
+            maxZoom: 19,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> katkıcıları'
           }
         },
         positron: {
           label: 'Sade',
-          url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
           options: {
-            subdomains: 'abcd',
-            maxZoom: 20,
-            attribution: '&copy; OpenStreetMap katkıcıları &copy; CARTO'
+            maxZoom: 16,
+            attribution: 'Tiles &copy; Esri'
           }
         },
         esriStreet: {
@@ -5900,7 +5904,7 @@
             if (!hay.includes(q)) return false;
           }
           return true;
-        });
+        }).sort((a, b) => String(a.ad || '').localeCompare(String(b.ad || ''), 'tr', { sensitivity: 'base' }));
       }
 
       function populateFilters() {
