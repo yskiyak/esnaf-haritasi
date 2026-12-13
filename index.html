@@ -211,6 +211,11 @@
           <select id="filter-video" aria-label="Video filtresi" class="w-full rounded-md bg-surface border border-line px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:bg-white focus:border-primary">
             <option value="">Tüm videolar</option>
           </select>
+          <select id="filter-umur" aria-label="Umurlu bölümler filtresi" class="col-span-2 w-full rounded-md bg-surface border border-line px-2.5 py-1.5 text-xs text-ink focus:outline-none focus:bg-white focus:border-primary">
+            <option value="">Umurlu Bölümler: Hepsi</option>
+            <option value="evet">Umurlu Bölümler: Evet (özgüvenli palavra istiyorum)</option>
+            <option value="hayir">Umurlu Bölümler: Hayır</option>
+          </select>
         </div>
 
         <div class="flex items-center justify-between text-xs pt-0.5">
@@ -5463,7 +5468,7 @@
       // =========================================================================
       const state = {
         venues: [],
-        filters: { search: '', kategori: '', kisi: '', bolge: '', video: '' },
+        filters: { search: '', kategori: '', kisi: '', bolge: '', video: '', umur: '' },
         selectedId: null,
         editingId: null,
         editSearch: '',
@@ -5884,6 +5889,11 @@
           if (state.filters.kategori && v.kategori !== state.filters.kategori) return false;
           if (state.filters.bolge && getRegionLabel(v) !== state.filters.bolge) return false;
           if (state.filters.video && (!v.video || v.video.youtubeId !== state.filters.video)) return false;
+          if (state.filters.umur) {
+            const umurlu = (v.eslikEdenler || []).some(n => normalizeTr(n).includes('umur'));
+            if (state.filters.umur === 'evet' && !umurlu) return false;
+            if (state.filters.umur === 'hayir' && umurlu) return false;
+          }
           if (state.filters.kisi) {
             if (state.filters.kisi === '__SOLO__') {
               if (v.eslikEdenler && v.eslikEdenler.length > 0) return false;
@@ -5950,7 +5960,7 @@
         document.getElementById('sidebar-count').textContent = `${filtered.length} mekan`;
 
         const hasFilters = Boolean(
-          state.filters.search || state.filters.kategori || state.filters.kisi || state.filters.bolge || state.filters.video
+          state.filters.search || state.filters.kategori || state.filters.kisi || state.filters.bolge || state.filters.video || state.filters.umur
         );
         document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasFilters);
         document.getElementById('btn-clear-search').classList.toggle('hidden', !state.filters.search);
@@ -6583,17 +6593,18 @@
         searchEl.addEventListener('input', e => { state.filters.search = e.target.value; renderDirectory(); });
         document.getElementById('btn-clear-search').addEventListener('click', () => { searchEl.value = ''; state.filters.search = ''; renderDirectory(); });
 
-        ['kategori', 'kisi', 'bolge', 'video'].forEach(k => {
+        ['kategori', 'kisi', 'bolge', 'video', 'umur'].forEach(k => {
           document.getElementById(`filter-${k}`).addEventListener('change', e => {
             state.filters[k] = e.target.value;
             renderDirectory();
-            if (k === 'video' || k === 'bolge') fitMapToVenues(getFilteredVenues());
+            if (k === 'video' || k === 'bolge' || k === 'umur') fitMapToVenues(getFilteredVenues());
           });
         });
 
         document.getElementById('btn-reset-filters').addEventListener('click', () => {
-          state.filters = { search: '', kategori: '', kisi: '', bolge: '', video: '' };
+          state.filters = { search: '', kategori: '', kisi: '', bolge: '', video: '', umur: '' };
           searchEl.value = '';
+          document.getElementById('filter-umur').value = '';
           populateFilters();
           renderDirectory();
           fitMapToVenues(state.venues);

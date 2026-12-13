@@ -32,6 +32,7 @@ Kanalı izlerken "bu dükkân neredeydi?" diye sorduysan aradığın şey bu. Vi
 
 - **Arama:** Mekân adı, yemek, semt, kişi ya da nota göre arama yapabilirsin. Örneğin "menemen", "Kadıköy" ya da "dürüm".
 - **Filtreler:** Kategoriye, eşlik eden kişiye, ilçe/semte veya videoya göre süzebilirsin.
+- **Umurlu Bölümler:** Umur Soylu'nun eşlik ettiği bölümleri göstermek için "Evet (özgüvenli palavra istiyorum)", dışarıda bırakmak için "Hayır" seçeneğini seçebilirsin.
 - **Liste:** Soldaki listede mekânlar alfabetik sırada. Birine tıklayınca detayları açılır ve harita o mekâna yaklaşır.
 - **Harita katmanları:** Harita (OpenStreetMap), Sade, Sokak ve Uydu görünümleri arasında geçiş yapabilirsin.
 - **Mobil:** Üstteki "Liste / Harita" düğmesiyle iki görünüm arasında geçebilirsin.
