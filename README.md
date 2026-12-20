@@ -13,7 +13,7 @@ Kanalı izlerken "bu dükkân neredeydi?" diye sorduysan aradığın şey bu. Vi
 - **Konum:** il, ilçe ve semt
 - **Kategori:** büfe, esnaf lokantası, kebapçı, tatlıcı, dünya mutfağı vb.
 - **Video:** mekânın geçtiği bölüm, mekânın videoda başladığı dakika ve videoya doğrudan link
-- **Ne yenildi:** videoda tadılan yemekler ve kısa notlar
+- **Ne yenildi:** videoda tadılan yemekler ve kısa notlar (fiyatların yanında, videonun yayınlandığı ayın ortalama kuruyla yaklaşık dolar karşılığı)
 - **İmza ürünler:** mekânın öne çıkan lezzetleri
 - **Bölüm akışı:** videoda konuşulanların zaman damgalı özeti
 - **Eşlik edenler:** videoda kanal sahibine eşlik eden konuklar
@@ -22,9 +22,9 @@ Kanalı izlerken "bu dükkân neredeydi?" diye sorduysan aradığın şey bu. Vi
 
 | | |
 |---|---|
-| Mekân sayısı | 86 |
-| Video sayısı | 35 |
-| İller | İstanbul (63), Bursa (8), Ankara (6), Muğla (5), Denizli (5) |
+| Mekân sayısı | 90 |
+| Video sayısı | 36 |
+| İller | İstanbul (66), Bursa (8), Ankara (6), Muğla (5), Denizli (5) |
 
 > **Not:** Haritada yalnızca **Türkiye'deki** mekânlar var. Kanalın yurt dışında çekilen videoları haritaya eklenmedi.
 
